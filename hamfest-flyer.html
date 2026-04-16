@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WB9CSP Hamfest 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #e63946;
+            --accent: #f4a261;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+
+        @page {
+            size: 8.5in 11in;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .flyer {
+            width: 100%;
+            max-width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto;
+            background: white;
+            padding: 0.5in;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding-bottom: 0.3in;
+            border-bottom: 4px solid var(--primary);
+            margin-bottom: 0.3in;
+        }
+
+        .callsign {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.1in;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 0.15in;
+        }
+
+        /* Radio wave decoration */
+        .radio-waves {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 0.25in 0;
+        }
+
+        .wave {
+            width: 40px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .wave:nth-child(2) { width: 60px; background: var(--accent); }
+        .wave:nth-child(3) { width: 80px; background: var(--secondary); }
+        .wave:nth-child(4) { width: 60px; background: var(--accent); }
+        .wave:nth-child(5) { width: 40px; background: var(--primary); }
+
+        /* Date banner */
+        .date-banner {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            text-align: center;
+            padding: 0.3in 0.2in;
+            border-radius: 12px;
+            margin-bottom: 0.3in;
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
+        }
+
+        .date-banner .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.9;
+        }
+
+        .date-banner .date {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        /* Info sections */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.25in;
+            margin-bottom: 0.3in;
+        }
+
+        .info-card {
+            background: var(--light);
+            padding: 0.25in;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .info-card.highlight {
+            border-left-color: var(--secondary);
+        }
+
+        .info-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.1in;
+        }
+
+        .info-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray);
+            margin-bottom: 0.05in;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .info-card .small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--gray);
+            margin-top: 0.05in;
+        }
+
+        /* Full width cards */
+        .info-full {
+            grid-column: 1 / -1;
+        }
+
+        /* Admission section */
+        .admission {
+            background: linear-gradient(135deg, var(--secondary), #c0392b);
+            color: white;
+            text-align: center;
+            padding: 0.3in;
+            border-radius: 12px;
+            margin-bottom: 0.3in;
+        }
+
+        .admission h2 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.15in;
+            opacity: 0.9;
+        }
+
+        .admission .prices {
+            display: flex;
+            justify-content: center;
+            gap: 0.5in;
+            flex-wrap: wrap;
+        }
+
+        .admission .price-item {
+            text-align: center;
+        }
+
+        .admission .amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .admission .desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Contact section */
+        .contact {
+            background: var(--light);
+            padding: 0.25in;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 0.3in;
+        }
+
+        .contact h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray);
+            margin-bottom: 0.1in;
+        }
+
+        .contact .email {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 0.2in;
+            border-top: 2px solid var(--light);
+        }
+
+        .motto {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .footer-waves {
+            margin-top: 0.15in;
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 600px) {
+            .flyer {
+                padding: 0.3in;
+                min-height: auto;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .date-banner .date {
+                font-size: 1.6rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-full {
+                grid-column: 1;
+            }
+
+            .admission .amount {
+                font-size: 2rem;
+            }
+
+            .admission .prices {
+                gap: 0.3in;
+            }
+
+            .contact .email {
+                font-size: 1.1rem;
+                word-break: break-all;
+            }
+
+            .motto {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .flyer {
+                width: 8.5in;
+                height: 11in;
+                padding: 0.5in;
+                box-shadow: none;
+            }
+
+            .date-banner,
+            .admission {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Desktop shadow */
+        @media screen and (min-width: 601px) {
+            body {
+                padding: 0.25in;
+            }
+
+            .flyer {
+                box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer">
+        <header>
+            <div class="callsign">WB9CSP Presents</div>
+            <h1>Hamfest 2026</h1>
+            <div class="radio-waves">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+            <div class="tagline">All Are Welcome!</div>
+        </header>
+
+        <div class="date-banner">
+            <div class="label">Mark Your Calendar</div>
+            <div class="date">June 20 - 21, 2026</div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="icon">&#128205;</div>
+                <h3>Location</h3>
+                <p>The Cool Place</p>
+                <div class="small">Texas</div>
+            </div>
+
+            <div class="info-card highlight">
+                <div class="icon">&#128337;</div>
+                <h3>Doors Open</h3>
+                <p>8:00 AM</p>
+                <div class="small">Both Days</div>
+            </div>
+        </div>
+
+        <div class="admission">
+            <h2>Admission</h2>
+            <div class="prices">
+                <div class="price-item">
+                    <span class="amount">$10</span>
+                    <span class="desc">Tickets at the Door</span>
+                </div>
+                <div class="price-item">
+                    <span class="amount">$20</span>
+                    <span class="desc">Tables (Advance Only)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact">
+            <h3>Reserve Your Table</h3>
+            <div class="email">WB9CSP@ARRL.net</div>
+        </div>
+
+        <footer>
+            <div class="motto">"More Radio is More Fun!"</div>
+            <div class="radio-waves footer-waves">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
